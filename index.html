@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SONOAMBIENTAL: registro y análisis de monitoreo de ruido ambiental según el D.S. 085-2003-PCM.">
+  <title>SONOAMBIENTAL | Monitoreo de ruido</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SA</div>
+        <div>
+          <div class="brand-name">SONOAMBIENTAL</div>
+          <div class="brand-subtitle">Monitoreo de ruido</div>
+        </div>
+      </div>
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Resumen</button>
+        <button class="nav-link" data-view="general"><span>▤</span> Datos generales</button>
+        <button class="nav-link" data-view="records"><span>◉</span> Mediciones</button>
+        <button class="nav-link" data-view="analysis"><span>▥</span> Análisis estadístico</button>
+        <button class="nav-link" data-view="report"><span>▧</span> Informe técnico</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><span class="status-dot"></span> Aplicación local</div>
+        <p>Los datos se guardan en este navegador. Exporta una copia de seguridad periódicamente.</p>
+        <div class="sidebar-version">SONOAMBIENTAL · v1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">SISTEMA DE GESTIÓN DE DATOS ACÚSTICOS</div>
+          <h1 id="pageTitle">Resumen del monitoreo</h1>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-light" id="exportJsonBtn">↓ Copia JSON</button>
+          <button class="btn btn-primary" id="printReportTop">Generar informe ↗</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-card">
+          <div>
+            <div class="eyebrow light">MONITOREO DE RUIDO AMBIENTAL</div>
+            <h2>Datos claros.<br><span>Decisiones sustentadas.</span></h2>
+            <p>Registra estaciones, procesa niveles sonoros y contrasta el LAeqT con los ECA para Ruido del D.S. N.º 085-2003-PCM.</p>
+            <button class="btn btn-white" data-goto="records">Registrar medición <b>→</b></button>
+          </div>
+          <div class="sound-visual" aria-hidden="true">
+            <div class="sound-circle c1"></div><div class="sound-circle c2"></div><div class="sound-circle c3"></div>
+            <div class="sound-core">dB(A)</div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card"><div class="metric-label">MEDICIONES REGISTRADAS</div><div class="metric-value" id="metricRecords">0</div><div class="metric-foot">Registros acústicos</div></div>
+          <div class="metric-card"><div class="metric-label">ESTACIONES</div><div class="metric-value" id="metricStations">0</div><div class="metric-foot">Códigos distintos</div></div>
+          <div class="metric-card"><div class="metric-label">ESTACIONES QUE EXCEDEN</div><div class="metric-value" id="metricExceed" >0</div><div class="metric-foot">Según LAeqT energético</div></div>
+          <div class="metric-card"><div class="metric-label">LAeqT ENERGÉTICO GLOBAL</div><div class="metric-value" id="metricGlobal">—</div><div class="metric-foot">dBA · resumen global referencial</div></div>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Evaluación por estación</h3><p>Promedio energético del LAeqT frente al ECA aplicable.</p></div><span class="tag">ECA · D.S. 085-2003-PCM</span></div>
+            <div id="dashboardStationList" class="empty-state">Aún no hay mediciones. Registra tu primer punto de muestreo.</div>
+          </div>
+          <div class="panel norm-panel">
+            <div class="panel-heading"><div><h3>Valores ECA para ruido</h3><p>Valores de referencia en dBA.</p></div></div>
+            <table class="compact-table">
+              <thead><tr><th>Zonificación</th><th>Diurno</th><th>Nocturno</th></tr></thead>
+              <tbody>
+                <tr><td>Protección especial</td><td>50</td><td>40</td></tr>
+                <tr><td>Residencial</td><td>60</td><td>50</td></tr>
+                <tr><td>Comercial</td><td>70</td><td>60</td></tr>
+                <tr><td>Industrial</td><td>80</td><td>70</td></tr>
+              </tbody>
+            </table>
+            <div class="norm-note">Diurno: 07:01–22:00 · Nocturno: 22:01–07:00</div>
+            <div class="notice"><b>Importante:</b> el contraste con el ECA se efectúa exclusivamente con LAeqT. Lmax, Lmin, L10, L50, L90 y ruido de fondo son indicadores complementarios.</div>
+          </div>
+        </div>
+        <div class="panel disclaimer-panel">
+          <div class="info-icon">i</div>
+          <div><b>Alcance de esta versión</b><p>Los datos se almacenan localmente en el navegador, no en un servidor. Para trasladarlos a otro equipo utiliza “Copia JSON”. El sistema calcula indicadores estadísticos, pero no reemplaza la validación del especialista ni la verificación de certificados y condiciones de medición.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-general">
+        <div class="section-intro"><div><div class="eyebrow">CONFIGURACIÓN DEL INFORME</div><h2>Datos generales y equipos</h2><p>Completa estos datos antes de generar el informe técnico.</p></div><span class="step-badge">01 / 04</span></div>
+        <div class="form-layout">
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Identificación del monitoreo</h3><p>Información que aparecerá en la portada y el cuerpo del informe.</p></div></div>
+            <div class="form-grid">
+              <label class="field span-2">Nombre del proyecto / actividad<input id="projectName" placeholder="Ej. Monitoreo de ruido ambiental – proyecto ..."></label>
+              <label class="field span-2">Ubicación / área de estudio<input id="studyArea" placeholder="Distrito, provincia, departamento"></label>
+              <label class="field">Entidad / cliente<input id="client" placeholder="Nombre de entidad o cliente"></label>
+              <label class="field">Encargado del monitoreo<input id="responsible" placeholder="Nombres y apellidos"></label>
+              <label class="field">Profesión / cargo<input id="responsibleRole" placeholder="Ej. Ing. ambiental"></label>
+              <label class="field">DNI / identificación<input id="responsibleId" placeholder="Número de identificación"></label>
+              <label class="field">Fecha de elaboración<input id="reportDate" type="date"></label>
+              <label class="field">Objetivo del monitoreo<textarea id="objective" rows="2" placeholder="Describir brevemente el objetivo..."></textarea></label>
+            </div>
+            <div class="form-footer"><span class="save-hint" id="generalSaveHint">Los cambios se guardan automáticamente.</span><button class="btn btn-primary" id="saveGeneral">Guardar datos generales</button></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Sonómetro</h3><p>Identificación y certificado de calibración.</p></div><span class="equipment-icon">◉</span></div>
+            <div class="form-grid">
+              <label class="field">Marca<input id="sonBrand" placeholder="Marca"></label>
+              <label class="field">Modelo<input id="sonModel" placeholder="Modelo"></label>
+              <label class="field">N.º de serie<input id="sonSerial" placeholder="Serie"></label>
+              <label class="field">Clase / tipo<input id="sonClass" placeholder="Ej. Clase 1"></label>
+              <label class="field span-2">Certificado de calibración N.º<input id="sonCert" placeholder="Código del certificado"></label>
+              <label class="field">Fecha de calibración<input id="sonCalDate" type="date"></label>
+              <label class="field">Vigente hasta<input id="sonValid" type="date"></label>
+              <label class="field span-2">Laboratorio / entidad calibradora<input id="sonLab" placeholder="Laboratorio que emitió el certificado"></label>
+            </div>
+            <div class="certificate-status" id="sonStatus">Completa la vigencia del certificado para revisar su estado declarado.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Calibrador acústico</h3><p>Identificación y certificado de calibración.</p></div><span class="equipment-icon">◌</span></div>
+            <div class="form-grid">
+              <label class="field">Marca<input id="calBrand" placeholder="Marca"></label>
+              <label class="field">Modelo<input id="calModel" placeholder="Modelo"></label>
+              <label class="field">N.º de serie<input id="calSerial" placeholder="Serie"></label>
+              <label class="field">Clase / tipo<input id="calClass" placeholder="Clase"></label>
+              <label class="field span-2">Certificado de calibración N.º<input id="calCert" placeholder="Código del certificado"></label>
+              <label class="field">Fecha de calibración<input id="calCalDate" type="date"></label>
+              <label class="field">Vigente hasta<input id="calValid" type="date"></label>
+              <label class="field span-2">Laboratorio / entidad calibradora<input id="calLab" placeholder="Laboratorio que emitió el certificado"></label>
+            </div>
+            <div class="certificate-status" id="calStatus">Completa la vigencia del certificado para revisar su estado declarado.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-records">
+        <div class="section-intro"><div><div class="eyebrow">CAMPAÑA DE CAMPO</div><h2>Registro de mediciones</h2><p>Un registro corresponde a una medición acústica en una estación y momento determinados.</p></div><span class="step-badge">02 / 04</span></div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Nueva medición</h3><p>Completa los datos de ubicación, tiempo y niveles sonoros.</p></div><span class="tag">Campos con * obligatorios</span></div>
+          <form id="recordForm">
+            <div class="subsection-title">Identificación de la estación</div>
+            <div class="form-grid">
+              <label class="field">Código de estación *<input id="stationCode" required placeholder="Ej. RA-01"></label>
+              <label class="field">Zonificación *<select id="zone" required><option value="Residencial">Residencial</option><option value="Comercial">Comercial</option><option value="Industrial">Industrial</option><option value="Protección especial">Protección especial</option></select></label>
+              <label class="field">Horario *<select id="period" required><option value="Diurno">Diurno</option><option value="Nocturno">Nocturno</option></select><small id="periodHint">Se sugiere automáticamente a partir de la hora.</small></label>
+              <label class="field">Fecha *<input id="sampleDate" type="date" required></label>
+              <label class="field">Hora *<input id="sampleTime" type="time" required></label>
+              <label class="field">Duración de medición (min) *<input id="duration" type="number" min="0.1" step="0.1" value="15" required></label>
+              <label class="field">Este UTM (m)<input id="utmE" type="number" step="0.01" placeholder="Ej. 367500"></label>
+              <label class="field">Norte UTM (m)<input id="utmN" type="number" step="0.01" placeholder="Ej. 8002500"></label>
+              <label class="field">Zona UTM<input id="utmZone" placeholder="Ej. 19K / 19S"></label>
+              <label class="field">Datum<input id="datum" placeholder="Ej. WGS84"></label>
+            </div>
+            <div class="subsection-title">Parámetros acústicos (dBA)</div>
+            <div class="form-grid acoustic-grid">
+              <label class="field">LAeqT *<input id="laeq" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+              <label class="field">Lmax *<input id="lmax" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+              <label class="field">Lmin *<input id="lmin" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+              <label class="field">L10 *<input id="l10" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+              <label class="field">L50 *<input id="l50" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+              <label class="field">L90 *<input id="l90" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+              <label class="field">Ruido de fondo *<input id="background" type="number" min="0" max="200" step="0.1" required placeholder="0.0"></label>
+            </div>
+            <div class="subsection-title">Condiciones meteorológicas</div>
+            <div class="form-grid">
+              <label class="field">Temperatura (°C)<input id="temperature" type="number" step="0.1" placeholder="°C"></label>
+              <label class="field">Humedad relativa (%)<input id="humidity" type="number" min="0" max="100" step="0.1" placeholder="%"></label>
+              <label class="field">Velocidad del viento (m/s)<input id="windSpeed" type="number" min="0" step="0.1" placeholder="m/s"></label>
+              <label class="field">Dirección del viento<input id="windDirection" placeholder="Ej. SO, 225°"></label>
+              <label class="field">Precipitación<select id="rain"><option value="Sin precipitación">Sin precipitación</option><option value="Llovizna">Llovizna</option><option value="Lluvia">Lluvia</option><option value="No registrado">No registrado</option></select></label>
+              <label class="field">Cielo / nubosidad<input id="sky" placeholder="Ej. Despejado, parcialmente nublado"></label>
+              <label class="field span-2">Observaciones de campo<textarea id="fieldObs" rows="2" placeholder="Fuentes sonoras, incidencias, observaciones..."></textarea></label>
+            </div>
+            <div class="form-footer">
+              <span class="save-hint">La medición se guardará en este navegador.</span>
+              <button type="reset" class="btn btn-light">Limpiar</button>
+              <button type="submit" class="btn btn-primary">＋ Guardar medición</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading"><div><h3>Mediciones registradas</h3><p id="recordsCountLabel">0 registros.</p></div><div class="table-actions"><button class="btn btn-light btn-small" id="exportCsvBtn">↓ Exportar CSV</button><label class="btn btn-light btn-small file-button">↑ Importar copia JSON<input type="file" id="importJsonInput" accept=".json,application/json"></label></div></div>
+          <div class="table-wrap">
+            <table class="data-table" id="recordsTable">
+              <thead><tr><th>Estación</th><th>Fecha / hora</th><th>Zona</th><th>Horario</th><th>LAeqT</th><th>Lmax</th><th>Lmin</th><th>L10</th><th>L50</th><th>L90</th><th>Fondo</th><th></th></tr></thead>
+              <tbody id="recordsTbody"><tr><td colspan="12" class="empty-cell">Todavía no hay registros.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="table-footnote">Los niveles se expresan en dBA. Verifica las unidades y la transcripción de los datos antes de generar el informe.</p>
+        </div>
+      </section>
+
+      <section class="view" id="view-analysis">
+        <div class="section-intro"><div><div class="eyebrow">PROCESAMIENTO DE RESULTADOS</div><h2>Análisis estadístico</h2><p>Promedios energéticos, estadística descriptiva y pruebas inferenciales exploratorias.</p></div><span class="step-badge">03 / 04</span></div>
+        <div class="formula-card">
+          <div><div class="eyebrow light">PROMEDIO ENERGÉTICO DEL LAeqT</div><div class="formula">L̄Aeq = 10 log₁₀ [ Σ(tᵢ · 10<sup>Lᵢ/10</sup>) / Σtᵢ ]</div><p>El cálculo pondera cada medición por su duración. Si todas tienen la misma duración, equivale al promedio energético simple.</p></div>
+          <div class="formula-symbol">∑<small>ENERGÍA</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Resumen descriptivo por estación</h3><p>LAeqT se promedia energéticamente; los demás indicadores se resumen con media aritmética y desviación estándar.</p></div><span class="tag">Agrupación: estación + zona + horario</span></div>
+          <div class="table-wrap">
+            <table class="data-table analysis-table">
+              <thead><tr><th>Estación</th><th>Zona / horario</th><th>n</th><th>LAeqT energético</th><th>DE LAeqT</th><th>Lmax</th><th>Lmin</th><th>L10</th><th>L50</th><th>L90</th><th>Fondo</th><th>ECA</th><th>Resultado</th></tr></thead>
+              <tbody id="analysisTbody"><tr><td colspan="13" class="empty-cell">Registra mediciones para calcular los resultados.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Contraste inferencial entre estaciones</h3><p>Se utilizan las mediciones individuales de LAeqT, agrupadas por estación.</p></div></div>
+            <div id="inferentialResults" class="empty-state">Se necesitan al menos dos estaciones con dos o más mediciones cada una.</div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Interpretación estadística</h3><p>Guía de lectura de los resultados.</p></div></div>
+            <div class="interpretation-list">
+              <div><span class="bullet bullet-green"></span><p><b>p &lt; 0,05</b><br>Existe evidencia estadística de diferencias entre al menos dos grupos, bajo los supuestos del contraste.</p></div>
+              <div><span class="bullet bullet-blue"></span><p><b>p ≥ 0,05</b><br>No se encontró evidencia suficiente para afirmar diferencias estadísticas entre los grupos.</p></div>
+              <div><span class="bullet bullet-orange"></span><p><b>Alcance</b><br>ANOVA requiere independencia, normalidad aproximada y homogeneidad de varianzas. Kruskal-Wallis es una alternativa no paramétrica, pero también requiere observaciones independientes.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="notice"><b>Nota metodológica:</b> el promedio energético se usa para resumir niveles sonoros y compararlos con el ECA. Los contrastes ANOVA y Kruskal-Wallis se calculan sobre las observaciones individuales de LAeqT en dB, no sobre un único promedio por estación. Los resultados inferenciales son exploratorios y dependen del diseño de muestreo.</div>
+      </section>
+
+      <section class="view" id="view-report">
+        <div class="section-intro"><div><div class="eyebrow">DOCUMENTO TÉCNICO</div><h2>Informe de monitoreo</h2><p>Genera una versión imprimible, que puedes guardar como PDF desde el navegador.</p></div><span class="step-badge">04 / 04</span></div>
+        <div class="report-toolbar">
+          <div><b>Vista previa del informe</b><span>Los datos se actualizan al generar la vista previa.</span></div>
+          <button class="btn btn-primary" id="generateReportBtn">Actualizar informe ↻</button>
+          <button class="btn btn-light" id="printReportBtn">Imprimir / Guardar PDF</button>
+        </div>
+        <div id="reportPreview" class="report-preview">
+          <div class="report-placeholder"><div class="report-placeholder-icon">▧</div><h3>Informe aún no generado</h3><p>Registra las mediciones y completa los datos generales y equipos. Después selecciona “Actualizar informe”.</p></div>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>SONOAMBIENTAL · Herramienta de apoyo técnico</span><span>D.S. N.º 085-2003-PCM · ECA para Ruido</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
